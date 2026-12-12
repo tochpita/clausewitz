@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clausewitz — watch a CDCL SAT solver think</title>
+<meta name="description" content="An instrumented CDCL SAT solver you can single-step: implication graphs, 1-UIP learning, backjumping, VSIDS, restarts, and machine-checked UNSAT proofs. Zero dependencies.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">∧∨ Clausewitz</span><span class="tag">watch a conflict-driven clause-learning SAT solver think — one decision at a time</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="solver" class="active">Solver</button>
+    <button data-tab="phase">Phase transition</button>
+    <button data-tab="about">How CDCL works</button>
+    <a class="gh" id="ghlink" href="https://github.com/tochpita/clausewitz" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="view-solver" class="view">
+  <aside class="side">
+    <section class="card">
+      <h2>Problem</h2>
+      <select id="problem">
+        <option value="queens">N-Queens</option>
+        <option value="sudoku">Sudoku (“world's hardest”)</option>
+        <option value="php">Pigeonhole — UNSAT</option>
+        <option value="color">Petersen graph colouring</option>
+        <option value="random">Random 3-SAT</option>
+        <option value="dimacs">Paste DIMACS…</option>
+      </select>
+      <div id="params" class="params"></div>
+      <button id="load" class="wide">Load problem</button>
+      <div id="pinfo" class="pinfo"></div>
+    </section>
+
+    <section class="card">
+      <h2>Search</h2>
+      <div class="btnrow">
+        <button id="step" title="One solver event (S)">Step</button>
+        <button id="nextConflict" title="Run until the next conflict (C)">Next conflict</button>
+      </div>
+      <div class="btnrow">
+        <button id="play" class="primary" title="Play / pause (Space)">▶ Play</button>
+        <button id="finish" title="Run to completion">⏭ Finish</button>
+        <button id="reset" title="Restart from scratch">↺</button>
+      </div>
+      <label class="speed">speed <input type="range" id="speed" min="0" max="9" value="3"><span id="speedLbl"></span></label>
+    </section>
+
+    <section class="card">
+      <h2>Statistics</h2>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section class="card" id="verdictCard">
+      <h2>Certificate</h2>
+      <div id="verdict" class="verdict dim">Not solved yet.</div>
+      <div class="btnrow"><button id="dlCnf">⤓ DIMACS</button><button id="dlProof" disabled>⤓ DRUP proof</button></div>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div class="panelhead"><h2>Implication graph <span class="dim" id="graphTitle"></span></h2>
+      <div class="legend">
+        <span><i class="lg dec"></i>decision</span><span><i class="lg imp"></i>implied (this level)</span><span><i class="lg low"></i>earlier level</span>
+        <span><i class="lg uip"></i>1-UIP</span><span><i class="lg cside"></i>conflict side</span><span><i class="lg kap"></i>κ conflict</span>
+      </div>
+    </div>
+    <div id="graph" class="graph"><div class="empty"><div>Press <b>Next conflict</b> to watch the solver hit its first conflict and learn from it.</div></div></div>
+    <div id="narrative" class="narrative"></div>
+    <div class="charts">
+      <div><h3>Decision level at each conflict</h3><canvas id="chLevel" height="90"></canvas></div>
+      <div><h3>Learned clause length</h3><canvas id="chSize" height="90"></canvas></div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="panelhead"><h2 id="boardTitle">Assignment</h2></div>
+    <div id="board" class="board"></div>
+    <div class="panelhead"><h2>Trail <span class="dim">(by decision level)</span></h2></div>
+    <div id="trail" class="trail"></div>
+    <div class="panelhead"><h2>Event log</h2></div>
+    <div id="log" class="log"></div>
+  </section>
+</main>
+
+<main id="view-phase" class="view hidden">
+  <section class="phase">
+    <h2>The satisfiability threshold of random 3-SAT</h2>
+    <p>Generate random 3-CNF formulas with <i>n</i> variables and <i>m = αn</i> clauses. For small α almost every formula is satisfiable, for large α almost none is — and the switch becomes a sharp threshold near <b>α ≈ 4.27</b> as <i>n</i> grows. The hardest formulas for every known complete solver sit right at that threshold. Run the experiment with this page's solver and watch both curves appear.</p>
+    <div class="phasectl">
+      <label>n <input id="ptN" type="number" value="50" min="10" max="150"></label>
+      <label>formulas per α <input id="ptK" type="number" value="24" min="4" max="200"></label>
+      <button id="ptRun" class="primary">Run experiment</button>
+      <span id="ptStatus" class="dim"></span>
+    </div>
+    <canvas id="ptChart" height="360"></canvas>
+    <p class="dim">Orange: fraction satisfiable (left axis). Blue: median number of conflicts (right axis). Every answer is certified: SAT by checking the model, UNSAT by checking the DRUP proof.</p>
+  </section>
+</main>
+
+<main id="view-about" class="view hidden">
+  <section class="phase prose" id="about"></section>
+</main>
+
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
