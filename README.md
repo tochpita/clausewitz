@@ -4,6 +4,8 @@
 
 ### ▶ [Try it live](https://tochpita.github.io/clausewitz/) · [Run the test suite](https://tochpita.github.io/clausewitz/tests/)
 
+![Stepping through a SAT search: decisions, a conflict, the implication graph and the learned clause](docs/demo.gif)
+
 Most SAT solver explanations stop at "DPLL plus some heuristics". The parts that make CDCL solvers fast, such as clause learning from implication graphs and backjumping over unrelated decisions, are hard to picture from pseudo-code. Clausewitz shows them on real problems.
 
 ## Features
@@ -16,7 +18,7 @@ Most SAT solver explanations stop at "DPLL plus some heuristics". The parts that
 
 **Results you can trust**
 - SAT answers are checked against every original clause.
-- UNSAT answers produce a **DRUP proof**. A separate **reverse-unit-propagation checker** that shares no code with the solver replays it before the UI reports UNSAT. You can download the proof and check it with `drat-trim` too.
+- UNSAT answers produce a **DRUP proof**. A separate **reverse-unit-propagation checker** that shares no code with the solver replays it before the UI reports UNSAT. You can download the proof in the standard DRUP text format.
 
 **The visualisation**
 - **Implication graph** at each conflict: decision, implied literals, the earlier-level literals feeding them, and κ. After analysis it highlights the **first unique implication point**, the **conflict side** and the **cut** whose negation is the learned clause.

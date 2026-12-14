@@ -9,7 +9,7 @@
   // ───────────────────────────────────────── problem selection
 
   const PARAMS = {
-    queens: [{ id: "n", label: "board size n", value: 8, min: 1, max: 40 }],
+    queens: [{ id: "n", label: "board size n", value: 6, min: 1, max: 40 }],
     sudoku: [{ id: "grid", label: "givens (81 chars, . = blank)", type: "textarea", value: SUDOKU }],
     php: [{ id: "holes", label: "holes (pigeons = holes + 1)", value: 5, min: 1, max: 10 }],
     color: [{ id: "k", label: "colours k", value: 3, min: 1, max: 6 }],
@@ -379,7 +379,7 @@
       nodes += `<g class="node" transform="translate(${p.x},${p.y})"><title>${esc(litLong(n.lit))} @ level ${n.level}${esc(why)}</title>${ring}
         <circle r="16" fill="${fill}" stroke="#0f1115" stroke-width="2"/>
         <text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#0f1115">${n.level}</text>
-        <text y="31" text-anchor="middle" font-size="10.5" fill="#c9ced8">${esc(litName(n.lit))}</text></g>`;
+        <text y="31" text-anchor="middle" font-size="10.5" fill="#c9ced8" stroke="#161920" stroke-width="4" paint-order="stroke">${esc(litName(n.lit))}</text></g>`;
     }
     const k = pos.get(0);
     nodes += `<g transform="translate(${k.x},${k.y})"><title>conflict: ${esc(clauseStr(g.conflictClause))}</title>
@@ -673,7 +673,7 @@
 <h3>5 · VSIDS, phase saving, restarts</h3>
 <p>Variables that appear in recent conflicts get their activity bumped, and all activities decay geometrically, so the search keeps focusing on the current hard core. Phase saving re-assigns a variable the polarity it last had, so restarts (on the Luby schedule 1,1,2,1,1,2,4,…) don't throw away the progress encoded in the trail.</p>
 <h3>Trust, but verify</h3>
-<p>A SAT answer comes with a model, which is easy to check. An UNSAT answer needs a proof. Every learned clause is a <b>RUP</b> lemma: assume its negation, propagate, and you get a conflict. The solver logs them in DRUP format, and an independent checker in <code>solver.js</code> that shares no code with the solver replays the proof before the UI says “UNSAT”. Download the proof and the formula, and you can check them with <code>drat-trim</code> too.</p>
+<p>A SAT answer comes with a model, which is easy to check. An UNSAT answer needs a proof. Every learned clause is a <b>RUP</b> lemma: assume its negation, propagate, and you get a conflict. The solver logs them in DRUP format, and an independent checker in <code>solver.js</code> that shares no code with the solver replays the proof before the UI says “UNSAT”. The proof downloads in the standard DRUP text format.</p>
 <h3>Things to try</h3>
 <p>• Pigeonhole 6→5: tiny but exponentially hard for resolution, and so for every CDCL solver. Watch the learned clauses pile up.<br>
 • Sudoku: almost everything is solved by propagation; count the decisions.<br>
